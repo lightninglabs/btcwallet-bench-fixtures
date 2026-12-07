@@ -7,7 +7,7 @@ checksums under `releases/`.
 ## Release v1
 
 - **Release tag**: [`v1`][release-v1]
-- **Source commit**: `0ef7b9c053afffcfaee7449097c61624b4709f32`
+- **Source commit**: `02dfef823d64989e4e43a0e91b1d54ad5c2b1f0d`
 - **Bitcoin Core version**: `30.2`
 - **Manifest**: [releases/v1/manifest.json](releases/v1/manifest.json)
 - **Checksums**: [releases/v1/SHA256SUMS](releases/v1/SHA256SUMS)
