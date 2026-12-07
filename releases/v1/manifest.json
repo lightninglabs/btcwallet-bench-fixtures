@@ -1,0 +1,84 @@
+{
+  "release": "v1",
+  "source_repo": "https://github.com/btcsuite/btcwallet",
+  "source_commit": "e7306574dd4793f807e78ee0c613321d08a2026a",
+  "bitcoin_core_version": "30.2",
+  "sql_schema_hashes": {
+    "sqlite": "b0ed0766c1f7c62a291cf8a9a8e221ea9744712b09ea8dc8904193e8c977f178",
+    "postgres": "48e84c5a21b3126469782606455e519c37d3a815dddfa3d34fa1651ad8a5fb67"
+  },
+  "assets": [
+    {
+      "name": "lnd-wallet-v1-postgres-48e84c5a.tar.gz",
+      "size_bytes": 12144095,
+      "sha256": "987e2f944af6db1a2217eee0d7c766bd97549fd6dd21b21abc50e3719dc51548",
+      "paths": [
+        "lnd-wallet/v1/48e84c5a21b3126469782606455e519c37d3a815dddfa3d34fa1651ad8a5fb67/postgres"
+      ]
+    },
+    {
+      "name": "lnd-wallet-v1-sqlite-b0ed0766.tar.gz",
+      "size_bytes": 20206319,
+      "sha256": "b7597035af64aa2b2b13a32be68b43e6247f185fe934247b1f9c3072e65b1f09",
+      "paths": [
+        "lnd-wallet/v1/b0ed0766c1f7c62a291cf8a9a8e221ea9744712b09ea8dc8904193e8c977f178/sqlite"
+      ]
+    },
+    {
+      "name": "lnd-wallet-v2-kvdb.tar.gz",
+      "size_bytes": 22217276,
+      "sha256": "6eb9604fc2d4c9f471ec147ecb7e5b74a5f48ce7e8e1c41b6335ae1f6bf442c4",
+      "paths": [
+        "lnd-wallet/v2/kvdb"
+      ]
+    },
+    {
+      "name": "start-to-synced-v1-chain-empty.tar.gz",
+      "size_bytes": 605185,
+      "sha256": "3dc34e0ce52c427045a29fc0a6312c530278b9502f33efd551825215e6a54c78",
+      "paths": [
+        "start-to-synced/v1/bitcoin-30.2/chain/empty/target"
+      ]
+    },
+    {
+      "name": "start-to-synced-v1-chain-populated.tar.gz",
+      "size_bytes": 1607383279,
+      "sha256": "3f41260af2c28e7dbf58c86b2f111d18dffc23293ea7883b323c365743f84680",
+      "paths": [
+        "start-to-synced/v1/bitcoin-30.2/chain/populated/target"
+      ]
+    },
+    {
+      "name": "start-to-synced-v1-chain-smoke.tar.gz",
+      "size_bytes": 14913114,
+      "sha256": "308e645fe91dd375f9be147ac8e136622ce0debfa8376fc7acfe8ae2874dbe29",
+      "paths": [
+        "start-to-synced/v1/bitcoin-30.2/chain/smoke/target"
+      ]
+    },
+    {
+      "name": "start-to-synced-v1-kvdb.tar.gz",
+      "size_bytes": 60396349,
+      "sha256": "bc782dd16fec4c29ce92d12d971ba57989c8cbfb89cc057c9761efdda4cf4b79",
+      "paths": [
+        "start-to-synced/v1/bitcoin-30.2/kvdb"
+      ]
+    },
+    {
+      "name": "start-to-synced-v1-postgres-48e84c5a.tar.gz",
+      "size_bytes": 27822405,
+      "sha256": "1997b8464c82e551e19a17dbace1b1d68f37bb6fd7108c9d1fc27f3643b2dc97",
+      "paths": [
+        "start-to-synced/v1/bitcoin-30.2/48e84c5a21b3126469782606455e519c37d3a815dddfa3d34fa1651ad8a5fb67/postgres"
+      ]
+    },
+    {
+      "name": "start-to-synced-v1-sqlite-b0ed0766.tar.gz",
+      "size_bytes": 47161116,
+      "sha256": "1f469879c742e2cdf3f79c56bf00078ff40b3d7397e3a563a758642318201270",
+      "paths": [
+        "start-to-synced/v1/bitcoin-30.2/b0ed0766c1f7c62a291cf8a9a8e221ea9744712b09ea8dc8904193e8c977f178/sqlite"
+      ]
+    }
+  ]
+}
