@@ -7,7 +7,7 @@ checksums under `releases/`.
 ## Release v1
 
 - **Release tag**: [`v1`][release-v1]
-- **Source commit**: `23344cdcfbbc71ac8a415ae11c4591ecd4bb5d8c`
+- **Source commit**: `0ef7b9c053afffcfaee7449097c61624b4709f32`
 - **Bitcoin Core version**: `30.2`
 - **Manifest**: [releases/v1/manifest.json](releases/v1/manifest.json)
 - **Checksums**: [releases/v1/SHA256SUMS](releases/v1/SHA256SUMS)
@@ -41,12 +41,14 @@ checksums under `releases/`.
 ## Download, verify, and unpack into a Docker volume
 
 All paths unpack relative to the fixture volume root (`/fixtures` inside the
-benchmark runner container) without requiring `chain/base`:
+benchmark runner container) without requiring `chain/base`. The snippet below
+defaults to a fresh empty volume `btcwallet-bench-fixtures-v1` and verifies
+every downloaded archive against `SHA256SUMS` before extracting:
 
 ```sh
 (
   set -eu
-  VOL="${BENCH_FIXTURE_VOLUME:-btcwallet-bench-fixtures}"
+  VOL="${BENCH_FIXTURE_VOLUME:-btcwallet-bench-fixtures-v1}"
   RELEASE_URL="https://github.com/lightninglabs/btcwallet-bench-fixtures/releases/download/v1"
   RUNNER_IMG="golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0"
 
@@ -74,7 +76,21 @@ benchmark runner container) without requiring `chain/base`:
   docker run --rm -v "$DL_DIR:/downloads:ro" -v "$VOL:/fixtures" "$RUNNER_IMG" sh -ec '
     set -eu
     cd /downloads
-    sha256sum -c --ignore-missing SHA256SUMS
+    if [ -n "$(ls -A /fixtures)" ]; then
+      echo "destination volume is not empty" >&2
+      exit 1
+    fi
+    for archive in *.tar.gz; do
+      [ -f "$archive" ]
+      matched=0
+      while read -r sum name; do
+        if [ "$name" = "$archive" ]; then
+          printf "%s  %s\n" "$sum" "$name" | sha256sum -c -
+          matched=1
+        fi
+      done < SHA256SUMS
+      [ "$matched" -eq 1 ]
+    done
     for archive in *.tar.gz; do
       tar -C /fixtures -xzf "$archive"
     done
@@ -83,7 +99,8 @@ benchmark runner container) without requiring `chain/base`:
 ```
 
 Select only the archives needed for a run when testing a subset of backends or
-workloads, keeping `sha256sum -c --ignore-missing SHA256SUMS` intact.
+workloads, verifying every selected archive against `SHA256SUMS`, and pass
+`BENCH_FIXTURE_VOLUME` to `make bench`.
 
 [btcwallet]: https://github.com/btcsuite/btcwallet
 [release-v1]: https://github.com/lightninglabs/btcwallet-bench-fixtures/releases/tag/v1
