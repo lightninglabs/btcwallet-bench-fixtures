@@ -1,19 +1,19 @@
 {
   "release": "v1",
   "source_repo": "https://github.com/btcsuite/btcwallet",
-  "source_commit": "e7306574dd4793f807e78ee0c613321d08a2026a",
+  "source_commit": "23344cdcfbbc71ac8a415ae11c4591ecd4bb5d8c",
   "bitcoin_core_version": "30.2",
   "sql_schema_hashes": {
     "sqlite": "b0ed0766c1f7c62a291cf8a9a8e221ea9744712b09ea8dc8904193e8c977f178",
-    "postgres": "48e84c5a21b3126469782606455e519c37d3a815dddfa3d34fa1651ad8a5fb67"
+    "postgres": "91b31cfbade4980f832b0e59f0881db77bd1c5490c51c38fa181bff1c71e447a"
   },
   "assets": [
     {
-      "name": "lnd-wallet-v1-postgres-48e84c5a.tar.gz",
-      "size_bytes": 12144095,
-      "sha256": "987e2f944af6db1a2217eee0d7c766bd97549fd6dd21b21abc50e3719dc51548",
+      "name": "lnd-wallet-v1-postgres-91b31cfb.tar.gz",
+      "size_bytes": 12144354,
+      "sha256": "ee09a602d591ef338c7e2af61d9b3c6a705fa649cfa6a4219dbe4d6f7d063777",
       "paths": [
-        "lnd-wallet/v1/48e84c5a21b3126469782606455e519c37d3a815dddfa3d34fa1651ad8a5fb67/postgres"
+        "lnd-wallet/v1/91b31cfbade4980f832b0e59f0881db77bd1c5490c51c38fa181bff1c71e447a/postgres"
       ]
     },
     {
@@ -65,11 +65,11 @@
       ]
     },
     {
-      "name": "start-to-synced-v1-postgres-48e84c5a.tar.gz",
-      "size_bytes": 27822405,
-      "sha256": "1997b8464c82e551e19a17dbace1b1d68f37bb6fd7108c9d1fc27f3643b2dc97",
+      "name": "start-to-synced-v1-postgres-91b31cfb.tar.gz",
+      "size_bytes": 27824135,
+      "sha256": "00e6842a38af2b46c9c4dc5befb81cffd05fc1931f900c3ccf3fec5e272936e6",
       "paths": [
-        "start-to-synced/v1/bitcoin-30.2/48e84c5a21b3126469782606455e519c37d3a815dddfa3d34fa1651ad8a5fb67/postgres"
+        "start-to-synced/v1/bitcoin-30.2/91b31cfbade4980f832b0e59f0881db77bd1c5490c51c38fa181bff1c71e447a/postgres"
       ]
     },
     {

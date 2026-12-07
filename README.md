@@ -7,7 +7,7 @@ checksums under `releases/`.
 ## Release v1
 
 - **Release tag**: [`v1`][release-v1]
-- **Source commit**: `e7306574dd4793f807e78ee0c613321d08a2026a`
+- **Source commit**: `23344cdcfbbc71ac8a415ae11c4591ecd4bb5d8c`
 - **Bitcoin Core version**: `30.2`
 - **Manifest**: [releases/v1/manifest.json](releases/v1/manifest.json)
 - **Checksums**: [releases/v1/SHA256SUMS](releases/v1/SHA256SUMS)
@@ -17,9 +17,9 @@ checksums under `releases/`.
 - `lnd-wallet-v1-sqlite-b0ed0766.tar.gz`: SQLite `smoke`, `small-node`,
   `medium-node`, and `large-node` snapshots (schema
   `b0ed0766c1f7c62a291cf8a9a8e221ea9744712b09ea8dc8904193e8c977f178`)
-- `lnd-wallet-v1-postgres-48e84c5a.tar.gz`: PostgreSQL `smoke`, `small-node`,
+- `lnd-wallet-v1-postgres-91b31cfb.tar.gz`: PostgreSQL `smoke`, `small-node`,
   `medium-node`, and `large-node` snapshots (schema
-  `48e84c5a21b3126469782606455e519c37d3a815dddfa3d34fa1651ad8a5fb67`)
+  `91b31cfbade4980f832b0e59f0881db77bd1c5490c51c38fa181bff1c71e447a`)
 - `lnd-wallet-v2-kvdb.tar.gz`: kvdb `smoke`, `small-node`, `medium-node`, and
   `large-node` snapshots shared by maintained and legacy kvdb backends
 
@@ -33,7 +33,7 @@ checksums under `releases/`.
   across all 11 populated cases)
 - `start-to-synced-v1-sqlite-b0ed0766.tar.gz`: SQLite height-104 wallet
   baselines for all 15 startup cases
-- `start-to-synced-v1-postgres-48e84c5a.tar.gz`: PostgreSQL height-104 wallet
+- `start-to-synced-v1-postgres-91b31cfb.tar.gz`: PostgreSQL height-104 wallet
   baselines for all 15 startup cases
 - `start-to-synced-v1-kvdb.tar.gz`: kvdb height-104 wallet baselines for all 15
   startup cases
@@ -58,13 +58,13 @@ benchmark runner container) without requiring `chain/base`:
     curl -fsSLO --retry 5 "$RELEASE_URL/SHA256SUMS"
     for asset in \
       lnd-wallet-v1-sqlite-b0ed0766.tar.gz \
-      lnd-wallet-v1-postgres-48e84c5a.tar.gz \
+      lnd-wallet-v1-postgres-91b31cfb.tar.gz \
       lnd-wallet-v2-kvdb.tar.gz \
       start-to-synced-v1-chain-smoke.tar.gz \
       start-to-synced-v1-chain-empty.tar.gz \
       start-to-synced-v1-chain-populated.tar.gz \
       start-to-synced-v1-sqlite-b0ed0766.tar.gz \
-      start-to-synced-v1-postgres-48e84c5a.tar.gz \
+      start-to-synced-v1-postgres-91b31cfb.tar.gz \
       start-to-synced-v1-kvdb.tar.gz; do
       curl -fsSLO --retry 5 "$RELEASE_URL/$asset"
     done
