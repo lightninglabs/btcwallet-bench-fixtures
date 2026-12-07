@@ -7,7 +7,7 @@ checksums under `releases/`.
 ## Release v1
 
 - **Release tag**: [`v1`][release-v1]
-- **Source commit**: `02dfef823d64989e4e43a0e91b1d54ad5c2b1f0d`
+- **Source commit**: `efa6f1589cef2a15b1dc49b678f03e305ba2d382`
 - **Bitcoin Core version**: `30.2`
 - **Manifest**: [releases/v1/manifest.json](releases/v1/manifest.json)
 - **Checksums**: [releases/v1/SHA256SUMS](releases/v1/SHA256SUMS)
@@ -76,10 +76,15 @@ every downloaded archive against `SHA256SUMS` before extracting:
   docker run --rm -v "$DL_DIR:/downloads:ro" -v "$VOL:/fixtures" "$RUNNER_IMG" sh -ec '
     set -eu
     cd /downloads
+    # Require an empty destination volume so existing cached fixtures are not
+    # overwritten.
     if [ -n "$(ls -A /fixtures)" ]; then
       echo "destination volume is not empty" >&2
       exit 1
     fi
+    # Verify every downloaded archive against a matching SHA256SUMS entry
+    # before any extraction so an unlisted or corrupt file cannot leave a
+    # partial restore.
     for archive in *.tar.gz; do
       [ -f "$archive" ]
       matched=0
@@ -91,6 +96,7 @@ every downloaded archive against `SHA256SUMS` before extracting:
       done < SHA256SUMS
       [ "$matched" -eq 1 ]
     done
+    # Extract only after every downloaded archive has passed verification.
     for archive in *.tar.gz; do
       tar -C /fixtures -xzf "$archive"
     done

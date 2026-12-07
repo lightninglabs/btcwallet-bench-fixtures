@@ -1,7 +1,7 @@
 {
   "release": "v1",
   "source_repo": "https://github.com/btcsuite/btcwallet",
-  "source_commit": "02dfef823d64989e4e43a0e91b1d54ad5c2b1f0d",
+  "source_commit": "efa6f1589cef2a15b1dc49b678f03e305ba2d382",
   "bitcoin_core_version": "30.2",
   "sql_schema_hashes": {
     "sqlite": "b0ed0766c1f7c62a291cf8a9a8e221ea9744712b09ea8dc8904193e8c977f178",
