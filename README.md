@@ -44,36 +44,42 @@ All paths unpack relative to the fixture volume root (`/fixtures` inside the
 benchmark runner container) without requiring `chain/base`:
 
 ```sh
-VOL="${BENCH_FIXTURE_VOLUME:-btcwallet-bench-fixtures}"
-RELEASE_URL="https://github.com/lightninglabs/btcwallet-bench-fixtures/releases/download/v1"
-RUNNER_IMG="golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0"
-
-docker volume create "$VOL" >/dev/null
-docker run --rm -v "$VOL:/fixtures" -e RELEASE_URL="$RELEASE_URL" "$RUNNER_IMG" sh -ec '
+(
   set -eu
-  tmp=$(mktemp -d)
-  trap "rm -rf \"$tmp\"" EXIT
-  cd "$tmp"
+  VOL="${BENCH_FIXTURE_VOLUME:-btcwallet-bench-fixtures}"
+  RELEASE_URL="https://github.com/lightninglabs/btcwallet-bench-fixtures/releases/download/v1"
+  RUNNER_IMG="golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0"
 
-  curl -fsSLO "$RELEASE_URL/SHA256SUMS"
-  for asset in \
-    lnd-wallet-v1-sqlite-b0ed0766.tar.gz \
-    lnd-wallet-v1-postgres-48e84c5a.tar.gz \
-    lnd-wallet-v2-kvdb.tar.gz \
-    start-to-synced-v1-chain-smoke.tar.gz \
-    start-to-synced-v1-chain-empty.tar.gz \
-    start-to-synced-v1-chain-populated.tar.gz \
-    start-to-synced-v1-sqlite-b0ed0766.tar.gz \
-    start-to-synced-v1-postgres-48e84c5a.tar.gz \
-    start-to-synced-v1-kvdb.tar.gz; do
-    curl -fsSLO "$RELEASE_URL/$asset"
-  done
+  DL_DIR=$(mktemp -d)
+  trap 'rm -rf "$DL_DIR" >/dev/null 2>&1 || true' EXIT
 
-  sha256sum -c --ignore-missing SHA256SUMS
-  for archive in *.tar.gz; do
-    tar -C /fixtures -xzf "$archive"
-  done
-'
+  (
+    cd "$DL_DIR"
+    curl -fsSLO --retry 5 "$RELEASE_URL/SHA256SUMS"
+    for asset in \
+      lnd-wallet-v1-sqlite-b0ed0766.tar.gz \
+      lnd-wallet-v1-postgres-48e84c5a.tar.gz \
+      lnd-wallet-v2-kvdb.tar.gz \
+      start-to-synced-v1-chain-smoke.tar.gz \
+      start-to-synced-v1-chain-empty.tar.gz \
+      start-to-synced-v1-chain-populated.tar.gz \
+      start-to-synced-v1-sqlite-b0ed0766.tar.gz \
+      start-to-synced-v1-postgres-48e84c5a.tar.gz \
+      start-to-synced-v1-kvdb.tar.gz; do
+      curl -fsSLO --retry 5 "$RELEASE_URL/$asset"
+    done
+  )
+
+  docker volume create "$VOL" >/dev/null
+  docker run --rm -v "$DL_DIR:/downloads:ro" -v "$VOL:/fixtures" "$RUNNER_IMG" sh -ec '
+    set -eu
+    cd /downloads
+    sha256sum -c --ignore-missing SHA256SUMS
+    for archive in *.tar.gz; do
+      tar -C /fixtures -xzf "$archive"
+    done
+  '
+)
 ```
 
 Select only the archives needed for a run when testing a subset of backends or
