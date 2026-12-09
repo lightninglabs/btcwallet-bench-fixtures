@@ -1,27 +1,27 @@
 {
   "release": "v1",
   "source_repo": "https://github.com/btcsuite/btcwallet",
-  "source_commit": "efa6f1589cef2a15b1dc49b678f03e305ba2d382",
+  "source_commit": "dd8cfb9cd10cebf58f48d9efae3237e0fd247aef",
   "bitcoin_core_version": "30.2",
   "sql_schema_hashes": {
-    "sqlite": "b0ed0766c1f7c62a291cf8a9a8e221ea9744712b09ea8dc8904193e8c977f178",
-    "postgres": "91b31cfbade4980f832b0e59f0881db77bd1c5490c51c38fa181bff1c71e447a"
+    "sqlite": "5d5c4bf137a15b06b37003997b460f1e84581513c94058657e162097a666b7da",
+    "postgres": "9b0b7924570ff46620bf5f439c2c3407345f009902e8d4fa28b9159d0681bd09"
   },
   "assets": [
     {
-      "name": "lnd-wallet-v1-postgres-91b31cfb.tar.gz",
-      "size_bytes": 12144354,
-      "sha256": "ee09a602d591ef338c7e2af61d9b3c6a705fa649cfa6a4219dbe4d6f7d063777",
+      "name": "lnd-wallet-v1-postgres-9b0b7924.tar.gz",
+      "size_bytes": 12144620,
+      "sha256": "56f9e4ba4221734cf0605312b75532242392aad4c90ac40f79ec5aef9a087617",
       "paths": [
-        "lnd-wallet/v1/91b31cfbade4980f832b0e59f0881db77bd1c5490c51c38fa181bff1c71e447a/postgres"
+        "lnd-wallet/v1/9b0b7924570ff46620bf5f439c2c3407345f009902e8d4fa28b9159d0681bd09/postgres"
       ]
     },
     {
-      "name": "lnd-wallet-v1-sqlite-b0ed0766.tar.gz",
-      "size_bytes": 20206319,
-      "sha256": "b7597035af64aa2b2b13a32be68b43e6247f185fe934247b1f9c3072e65b1f09",
+      "name": "lnd-wallet-v1-sqlite-5d5c4bf1.tar.gz",
+      "size_bytes": 20207927,
+      "sha256": "d73509abe00fe4f7ed1832dddc9e6398c4998fb851801c33b5d0040a8cc1f43e",
       "paths": [
-        "lnd-wallet/v1/b0ed0766c1f7c62a291cf8a9a8e221ea9744712b09ea8dc8904193e8c977f178/sqlite"
+        "lnd-wallet/v1/5d5c4bf137a15b06b37003997b460f1e84581513c94058657e162097a666b7da/sqlite"
       ]
     },
     {
@@ -65,19 +65,19 @@
       ]
     },
     {
-      "name": "start-to-synced-v1-postgres-91b31cfb.tar.gz",
-      "size_bytes": 27824135,
-      "sha256": "00e6842a38af2b46c9c4dc5befb81cffd05fc1931f900c3ccf3fec5e272936e6",
+      "name": "start-to-synced-v1-postgres-9b0b7924.tar.gz",
+      "size_bytes": 27823390,
+      "sha256": "d88332e18fc677382ea050cbcee63f00cb51ba95fb2dafdf8443aa68dbe4d33c",
       "paths": [
-        "start-to-synced/v1/bitcoin-30.2/91b31cfbade4980f832b0e59f0881db77bd1c5490c51c38fa181bff1c71e447a/postgres"
+        "start-to-synced/v1/bitcoin-30.2/9b0b7924570ff46620bf5f439c2c3407345f009902e8d4fa28b9159d0681bd09/postgres"
       ]
     },
     {
-      "name": "start-to-synced-v1-sqlite-b0ed0766.tar.gz",
-      "size_bytes": 47161116,
-      "sha256": "1f469879c742e2cdf3f79c56bf00078ff40b3d7397e3a563a758642318201270",
+      "name": "start-to-synced-v1-sqlite-5d5c4bf1.tar.gz",
+      "size_bytes": 47161981,
+      "sha256": "05757bf69743bf7a828a5426bbb43dc44aeca2a9e763978dec9e8b8ac8e13cd8",
       "paths": [
-        "start-to-synced/v1/bitcoin-30.2/b0ed0766c1f7c62a291cf8a9a8e221ea9744712b09ea8dc8904193e8c977f178/sqlite"
+        "start-to-synced/v1/bitcoin-30.2/5d5c4bf137a15b06b37003997b460f1e84581513c94058657e162097a666b7da/sqlite"
       ]
     }
   ]

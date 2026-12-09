@@ -7,19 +7,19 @@ checksums under `releases/`.
 ## Release v1
 
 - **Release tag**: [`v1`][release-v1]
-- **Source commit**: `efa6f1589cef2a15b1dc49b678f03e305ba2d382`
+- **Source commit**: `dd8cfb9cd10cebf58f48d9efae3237e0fd247aef`
 - **Bitcoin Core version**: `30.2`
 - **Manifest**: [releases/v1/manifest.json](releases/v1/manifest.json)
 - **Checksums**: [releases/v1/SHA256SUMS](releases/v1/SHA256SUMS)
 
 ### Read benchmark snapshots (`lnd-wallet`)
 
-- `lnd-wallet-v1-sqlite-b0ed0766.tar.gz`: SQLite `smoke`, `small-node`,
+- `lnd-wallet-v1-sqlite-5d5c4bf1.tar.gz`: SQLite `smoke`, `small-node`,
   `medium-node`, and `large-node` snapshots (schema
-  `b0ed0766c1f7c62a291cf8a9a8e221ea9744712b09ea8dc8904193e8c977f178`)
-- `lnd-wallet-v1-postgres-91b31cfb.tar.gz`: PostgreSQL `smoke`, `small-node`,
+  `5d5c4bf137a15b06b37003997b460f1e84581513c94058657e162097a666b7da`)
+- `lnd-wallet-v1-postgres-9b0b7924.tar.gz`: PostgreSQL `smoke`, `small-node`,
   `medium-node`, and `large-node` snapshots (schema
-  `91b31cfbade4980f832b0e59f0881db77bd1c5490c51c38fa181bff1c71e447a`)
+  `9b0b7924570ff46620bf5f439c2c3407345f009902e8d4fa28b9159d0681bd09`)
 - `lnd-wallet-v2-kvdb.tar.gz`: kvdb `smoke`, `small-node`, `medium-node`, and
   `large-node` snapshots shared by maintained and legacy kvdb backends
 
@@ -31,9 +31,9 @@ checksums under `releases/`.
 - `start-to-synced-v1-chain-populated.tar.gz`: closed 1,000-block shared
   `populated` target chain (carrying background lanes and staggered tx history
   across all 11 populated cases)
-- `start-to-synced-v1-sqlite-b0ed0766.tar.gz`: SQLite height-104 wallet
+- `start-to-synced-v1-sqlite-5d5c4bf1.tar.gz`: SQLite height-104 wallet
   baselines for all 15 startup cases
-- `start-to-synced-v1-postgres-91b31cfb.tar.gz`: PostgreSQL height-104 wallet
+- `start-to-synced-v1-postgres-9b0b7924.tar.gz`: PostgreSQL height-104 wallet
   baselines for all 15 startup cases
 - `start-to-synced-v1-kvdb.tar.gz`: kvdb height-104 wallet baselines for all 15
   startup cases
@@ -59,14 +59,14 @@ every downloaded archive against `SHA256SUMS` before extracting:
     cd "$DL_DIR"
     curl -fsSLO --retry 5 "$RELEASE_URL/SHA256SUMS"
     for asset in \
-      lnd-wallet-v1-sqlite-b0ed0766.tar.gz \
-      lnd-wallet-v1-postgres-91b31cfb.tar.gz \
+      lnd-wallet-v1-sqlite-5d5c4bf1.tar.gz \
+      lnd-wallet-v1-postgres-9b0b7924.tar.gz \
       lnd-wallet-v2-kvdb.tar.gz \
       start-to-synced-v1-chain-smoke.tar.gz \
       start-to-synced-v1-chain-empty.tar.gz \
       start-to-synced-v1-chain-populated.tar.gz \
-      start-to-synced-v1-sqlite-b0ed0766.tar.gz \
-      start-to-synced-v1-postgres-91b31cfb.tar.gz \
+      start-to-synced-v1-sqlite-5d5c4bf1.tar.gz \
+      start-to-synced-v1-postgres-9b0b7924.tar.gz \
       start-to-synced-v1-kvdb.tar.gz; do
       curl -fsSLO --retry 5 "$RELEASE_URL/$asset"
     done

@@ -1,9 +1,9 @@
-ee09a602d591ef338c7e2af61d9b3c6a705fa649cfa6a4219dbe4d6f7d063777  lnd-wallet-v1-postgres-91b31cfb.tar.gz
-b7597035af64aa2b2b13a32be68b43e6247f185fe934247b1f9c3072e65b1f09  lnd-wallet-v1-sqlite-b0ed0766.tar.gz
+56f9e4ba4221734cf0605312b75532242392aad4c90ac40f79ec5aef9a087617  lnd-wallet-v1-postgres-9b0b7924.tar.gz
+d73509abe00fe4f7ed1832dddc9e6398c4998fb851801c33b5d0040a8cc1f43e  lnd-wallet-v1-sqlite-5d5c4bf1.tar.gz
 6eb9604fc2d4c9f471ec147ecb7e5b74a5f48ce7e8e1c41b6335ae1f6bf442c4  lnd-wallet-v2-kvdb.tar.gz
 3dc34e0ce52c427045a29fc0a6312c530278b9502f33efd551825215e6a54c78  start-to-synced-v1-chain-empty.tar.gz
 3f41260af2c28e7dbf58c86b2f111d18dffc23293ea7883b323c365743f84680  start-to-synced-v1-chain-populated.tar.gz
 308e645fe91dd375f9be147ac8e136622ce0debfa8376fc7acfe8ae2874dbe29  start-to-synced-v1-chain-smoke.tar.gz
 bc782dd16fec4c29ce92d12d971ba57989c8cbfb89cc057c9761efdda4cf4b79  start-to-synced-v1-kvdb.tar.gz
-00e6842a38af2b46c9c4dc5befb81cffd05fc1931f900c3ccf3fec5e272936e6  start-to-synced-v1-postgres-91b31cfb.tar.gz
-1f469879c742e2cdf3f79c56bf00078ff40b3d7397e3a563a758642318201270  start-to-synced-v1-sqlite-b0ed0766.tar.gz
+d88332e18fc677382ea050cbcee63f00cb51ba95fb2dafdf8443aa68dbe4d33c  start-to-synced-v1-postgres-9b0b7924.tar.gz
+05757bf69743bf7a828a5426bbb43dc44aeca2a9e763978dec9e8b8ac8e13cd8  start-to-synced-v1-sqlite-5d5c4bf1.tar.gz
